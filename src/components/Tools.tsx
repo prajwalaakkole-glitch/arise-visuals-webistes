@@ -20,7 +20,7 @@ const toolCategories: ToolCategory[] = [
       { name: 'Photoshop', image: 'https://i.postimg.cc/dtRLyVbL/pngwing-com.png' },
       { name: 'Illustrator', image: 'https://i.postimg.cc/XqJQyPJS/pngwing-com-(1).png' },
       { name: 'Premiere Pro', image: 'https://i.postimg.cc/tRxkZ89n/pngwing-com-(2).png' },
-      { name: 'Figma', image: 'https://i.postimg.cc/h4wWWW3z/pngwing-com.png' },
+      { name: 'Figma', image: 'https://i.postimg.cc/qBShvXk5/pngwing-com-(3).png' },
     ]
   },
   {

@@ -1,7 +1,34 @@
 import { motion } from 'motion/react';
 import { MessageCircle, Twitter, Linkedin, Send, Instagram } from 'lucide-react';
+import React, { useState } from 'react';
 
 export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleWhatsAppSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const phoneNumber = '+916361917719';
+    const text = `*New Contact Form Submission*\n\n*Name:* ${formData.name}\n*Email:* ${formData.email}\n*Message:* ${formData.message}`;
+    
+    const encodedText = encodeURIComponent(text);
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedText}`;
+    
+    window.open(whatsappUrl, '_blank');
+  };
+
   return (
     <section id="contact" className="relative min-h-screen py-32 flex items-center overflow-hidden">
       <div className="container mx-auto px-6 max-w-[1200px] relative z-10">
@@ -50,11 +77,15 @@ export default function Contact() {
             viewport={{ once: true }}
             className="glass-card p-12 border-white/5"
           >
-            <form className="space-y-8">
+            <form className="space-y-8" onSubmit={handleWhatsAppSubmit}>
               <div className="space-y-2">
                 <label className="font-mono text-[10px] text-cyan-glow tracking-[0.3em] uppercase">Full Name</label>
                 <input 
                   type="text" 
+                  name="name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  required
                   className="w-full bg-white/5 border border-white/10 p-4 font-sans text-sm text-white focus:outline-none focus:border-cyan-glow/50 transition-colors"
                   placeholder="John Doe"
                 />
@@ -63,6 +94,10 @@ export default function Contact() {
                 <label className="font-mono text-[10px] text-cyan-glow tracking-[0.3em] uppercase">Email Address</label>
                 <input 
                   type="email" 
+                  name="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  required
                   className="w-full bg-white/5 border border-white/10 p-4 font-sans text-sm text-white focus:outline-none focus:border-cyan-glow/50 transition-colors"
                   placeholder="john@example.com"
                 />
@@ -70,12 +105,19 @@ export default function Contact() {
               <div className="space-y-2">
                 <label className="font-mono text-[10px] text-cyan-glow tracking-[0.3em] uppercase">Message</label>
                 <textarea 
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  required
                   rows={4}
                   className="w-full bg-white/5 border border-white/10 p-4 font-sans text-sm text-white focus:outline-none focus:border-cyan-glow/50 transition-colors resize-none"
                   placeholder="Tell me about your project..."
                 />
               </div>
-              <button className="w-full py-4 glass-card border-cyan-glow/20 text-cyan-glow font-mono text-xs uppercase tracking-[0.3em] hover:bg-cyan-glow hover:text-midnight transition-all flex items-center justify-center gap-3 group">
+              <button 
+                type="submit"
+                className="w-full py-4 glass-card border-cyan-glow/20 text-cyan-glow font-mono text-xs uppercase tracking-[0.3em] hover:bg-cyan-glow hover:text-midnight transition-all flex items-center justify-center gap-3 group"
+              >
                 <span>Send Message</span>
                 <Send size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </button>
